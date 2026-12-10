@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Inter', system-ui, sans-serif; scroll-behavior: smooth; }
+  body { @apply bg-slate-50 text-gray-900 antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+  /* Prevent SVGs from overflowing their containers */
+  svg { max-width: 100%; }
+  /* Tables scroll horizontally within their wrapper rather than breaking layout */
+  table { border-collapse: collapse; }
+  img  { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  /* Tri-Color Alert Buttons */
+  .alert-btn-red {
+    @apply relative bg-red-600 text-white font-bold rounded-2xl px-6 py-5 flex flex-col items-center gap-2
+           border-2 border-red-500 cursor-pointer select-none
+           hover:bg-red-700 active:scale-95 transition-all duration-150
+           focus:outline-none focus:ring-4 focus:ring-red-300;
+  }
+  .alert-btn-orange {
+    @apply relative bg-orange-500 text-white font-bold rounded-2xl px-6 py-5 flex flex-col items-center gap-2
+           border-2 border-orange-400 cursor-pointer select-none
+           hover:bg-orange-600 active:scale-95 transition-all duration-150
+           focus:outline-none focus:ring-4 focus:ring-orange-300;
+  }
+  .alert-btn-yellow {
+    @apply relative bg-yellow-500 text-white font-bold rounded-2xl px-6 py-5 flex flex-col items-center gap-2
+           border-2 border-yellow-400 cursor-pointer select-none
+           hover:bg-yellow-600 active:scale-95 transition-all duration-150
+           focus:outline-none focus:ring-4 focus:ring-yellow-300;
+  }
+
+  /* Agent badges */
+  .agent-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border;
+  }
+
+  /* Log entry animations */
+  .log-entry {animation: fade-in 0.3s ease-out; }
+
+  /* Modal backdrop */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .text-shadow { text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+}
+
+/* Pulsing ring for alert buttons */
+@keyframes alertRing {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  70%  { transform: scale(1.9); opacity: 0;   }
+  100% { transform: scale(1.9); opacity: 0;   }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 3px solid currentColor;
+  animation: alertRing 2s ease-out infinite;
+  pointer-events: none;
+}
+.pulse-ring-orange::before { border-color: #f97316; }
+.pulse-ring-yellow::before { border-color: #eab308; }
+
+/* SOS button */
+@keyframes sosPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); }
+  50%       { box-shadow: 0 0 0 16px rgba(220,38,38,0); }
+}
+.sos-pulse { animation: sosPulse 1.4s ease-in-out infinite; }
+
+/* Agent workflow progress line */
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+.progress-fill { animation: progressFill 1.5s ease-out forwards; }
+
+/* Modal slide up */
+@keyframes modalSlideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.modal-slide-up { animation: modalSlideUp 0.25s ease-out; }
